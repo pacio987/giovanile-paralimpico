@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graduatorie · Settore giovanile</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="wordmark">SETTORE <span>GIOVANILE</span></div>
+    <nav class="site-nav">
+      <a href="index.html" class="active">Graduatorie</a>
+      <a href="atleti.html">Atleti</a>
+      <a href="risultati.html">Risultati</a>
+      <a href="gare.html">Gare</a>
+      <a href="test.html">Test</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Graduatorie stagionali</h1>
+  <p class="page-subtitle">Il miglior risultato valido di ogni atleta nella stagione, per specialità e classe. La fascia d'età si calcola sull'anno della stagione.</p>
+
+  <div class="controls">
+    <select id="f-anno" aria-label="Stagione"></select>
+    <select id="f-fascia" aria-label="Fascia d'età">
+      <option value="giovanili">Tutte le fasce giovanili</option>
+      <option value="Promozionali">Promozionali (fino a 13 anni)</option>
+      <option value="Under 17">Under 17 (14-16 anni)</option>
+      <option value="Under 20">Under 20 (17-19 anni)</option>
+      <option value="Under 23">Under 23 (20-22 anni)</option>
+      <option value="Oltre 22">Oltre 22 anni (storico)</option>
+    </select>
+    <select id="f-sesso" aria-label="Sesso"><option value="">Donne e uomini</option><option value="F">Donne</option><option value="M">Uomini</option></select>
+    <select id="f-spec" aria-label="Specialità"><option value="">Tutte le specialità</option></select>
+    <input type="search" id="f-cerca" placeholder="Cerca atleta o classe…" aria-label="Cerca atleta o classe">
+  </div>
+  <p class="result-count" id="count"></p>
+
+  <div id="table-container">
+    <p class="state-msg">Carico i risultati…</p>
+  </div>
+</main>
+
+<footer>Settore giovanile — atletica leggera paralimpica</footer>
+
+<script src="js/data.js"></script>
+<script src="js/graduatorie.js"></script>
+</body>
+</html>

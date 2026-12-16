@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risultati · Settore giovanile</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="wordmark">SETTORE <span>GIOVANILE</span></div>
+    <nav class="site-nav">
+      <a href="index.html">Graduatorie</a>
+      <a href="atleti.html">Atleti</a>
+      <a href="risultati.html" class="active">Risultati</a>
+      <a href="gare.html">Gare</a>
+      <a href="test.html">Test</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Risultati</h1>
+  <p class="page-subtitle">Tutte le prestazioni registrate, dalla più recente.</p>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="Cerca atleta o gara…" aria-label="Cerca atleta o gara">
+    <select id="filter-spec" aria-label="Filtra per specialità"><option value="">Tutte le specialità</option></select>
+    <select id="filter-year" aria-label="Filtra per anno"><option value="">Tutti gli anni</option></select>
+  </div>
+  <div class="legend">
+    <span><i class="swatch gold"></i> Personal Best</span>
+    <span><i class="swatch azzurro"></i> Season Best</span>
+    <span><i class="swatch ri"></i> Record Italiano</span>
+    <span><i class="swatch re"></i> Record Europeo</span>
+    <span><i class="swatch wr"></i> Record del Mondo</span>
+  </div>
+  <p class="result-count" id="count"></p>
+
+  <div id="table-container">
+    <p class="state-msg">Carico i risultati…</p>
+  </div>
+</main>
+
+<footer>Settore giovanile — atletica leggera paralimpica</footer>
+
+<script src="js/data.js"></script>
+<script src="js/risultati.js"></script>
+</body>
+</html>

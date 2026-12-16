@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atleti · Settore giovanile</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="wordmark">SETTORE <span>GIOVANILE</span></div>
+    <nav class="site-nav">
+      <a href="index.html">Graduatorie</a>
+      <a href="atleti.html" class="active">Atleti</a>
+      <a href="risultati.html">Risultati</a>
+      <a href="gare.html">Gare</a>
+      <a href="test.html">Test</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Atleti</h1>
+  <p class="page-subtitle">Atleti del settore giovanile, per fascia d'età nell'anno in corso. Chi ha superato i 22 anni resta in fondo, come storico. Clicca un nome per PB, SB e storico completo.</p>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="Cerca atleta o classe…" aria-label="Cerca atleta o classe">
+    <select id="f-fascia" aria-label="Fascia d'età"><option value="">Tutte le fasce</option></select>
+  </div>
+  <p class="result-count" id="count"></p>
+
+  <div id="table-container">
+    <p class="state-msg">Carico gli atleti…</p>
+  </div>
+</main>
+
+<footer>Settore giovanile — atletica leggera paralimpica</footer>
+
+<script src="js/data.js"></script>
+<script src="js/atleti.js"></script>
+</body>
+</html>

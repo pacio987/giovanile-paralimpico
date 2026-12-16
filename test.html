@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test · Settore giovanile</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="wordmark">SETTORE <span>GIOVANILE</span></div>
+    <nav class="site-nav">
+      <a href="index.html">Graduatorie</a>
+      <a href="atleti.html">Atleti</a>
+      <a href="risultati.html">Risultati</a>
+      <a href="gare.html">Gare</a>
+      <a href="test.html" class="active">Test</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Test</h1>
+  <p class="page-subtitle">Test fisici dei raduni del settore giovanile, dal 2022. Le corse, se non indicato, sono cronometrate a mano.</p>
+
+  <div class="controls">
+    <select id="vista" aria-label="Vista">
+      <option value="atleta">Per atleta</option>
+      <option value="test">Per test</option>
+    </select>
+    <span id="ctl-atleta">
+      <input list="elenco-atleti" id="f-atleta" placeholder="Scrivi il nome di un atleta…" aria-label="Atleta" style="min-width:260px">
+      <datalist id="elenco-atleti"></datalist>
+    </span>
+    <span id="ctl-test" style="display:none">
+      <select id="f-test" aria-label="Test"></select>
+      <select id="f-anno" aria-label="Anno"></select>
+      <select id="f-sesso" aria-label="Sesso"><option value="">Donne e uomini</option><option value="F">Donne</option><option value="M">Uomini</option></select>
+      <select id="f-fascia" aria-label="Fascia d'età"><option value="">Tutte le fasce</option></select>
+    </span>
+  </div>
+  <p class="result-count" id="count"></p>
+  <div id="content"><p class="state-msg">Carico i test…</p></div>
+</main>
+
+<footer>Settore giovanile — atletica leggera paralimpica</footer>
+
+<script src="js/data.js"></script>
+<script src="js/test.js"></script>
+
+</body>
+</html>
