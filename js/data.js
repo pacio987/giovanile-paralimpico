@@ -42,6 +42,9 @@ async function caricaJSON(url, riserva) {
   }
 }
 
+// distanze non ufficiali che non entrano nel monitoraggio giovanile (anche indoor)
+const SPECIALITA_ESCLUSE = ["50 m", "80 m"];
+
 let _archivio = null;
 let _stagione = { anno: "", fascia: {}, classe: {}, ids: new Set() };
 
@@ -69,7 +72,7 @@ async function caricaArchivio() {
     });
     const perId = {};
     atleti.forEach(a => { perId[a.id] = a; });
-    const risultati = dati.risultati.map(r => {
+    const risultati = dati.risultati.filter(r => !SPECIALITA_ESCLUSE.includes(String(r[C.specialita]).replace(/^indoor /, ""))).map(r => {
       const m = dati.manifestazioni[r[C.idMan]] || [];
       const spec = r[C.specialita];
       const atleta = perId[r[C.idAtleta]];
