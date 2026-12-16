@@ -126,6 +126,7 @@
       html += "</tr>";
     });
     html += "</tbody></table></div>";
+    html += graficoSbHtml(righeSbAnno);
   }
 
   html += `<h2 class="section-title">Storico risultati (${storico.length})</h2>`;
@@ -152,5 +153,6 @@
   }
 
   content.innerHTML = html;
+  disegnaGraficoSb();
   document.title = `${nome} · Settore giovanile`;
 })();
