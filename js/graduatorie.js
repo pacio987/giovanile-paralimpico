@@ -51,7 +51,7 @@
     if (!righe.length) { renderState(container, "Nessun risultato con questi filtri."); return; }
 
     let html = '<div class="table-wrap"><table><thead><tr>' +
-      '<th>Specialità</th><th>Sesso</th><th>Classe</th><th>Pos.</th><th>Atleta</th><th>Anno</th><th>Fascia</th><th>SB</th><th>Vento</th><th>Data</th><th>Gara</th>' +
+      '<th>Specialità</th><th>Sesso</th><th>Classe</th><th>Pos.</th><th>Atleta</th><th>Anno</th><th>Fascia</th><th>SB</th><th>Vento</th><th>Data</th><th>Luogo</th>' +
       '</tr></thead><tbody>';
     let gruppo = null, pos = 0;
     righe.forEach((x, i) => {
@@ -71,7 +71,7 @@
       html += `<td class="num-cell">${escapeHtml(r["Risultato"])}</td>`;
       html += `<td>${escapeHtml(formatVento(r["Vento"]))}</td>`;
       html += `<td>${escapeHtml(r["Data"])}</td>`;
-      html += `<td class="wrap"><a href="${linkToGara(r["Gara"], r["Data"], r["IdGara"])}">${escapeHtml(r["Gara"])}</a></td>`;
+      html += `<td class="wrap"><a href="${linkToGara(r["Gara"], r["Data"], r["IdGara"])}" title="${escapeHtml(r["Gara"])}">${escapeHtml(r["Luogo"] || r["Gara"])}</a></td>`;
       html += "</tr>";
     });
     html += "</tbody></table></div>";
