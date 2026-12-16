@@ -93,6 +93,7 @@ const URL_TEST = URL_DATI.replace(/p=dati.*$/, "p=test");
           }
           if (!isNaN(p.misura)) prec[chiaveRip] = p.misura;
           const best = !isNaN(p.misura) && p.misura === migliore;
+          if (i === 0 && !primo) html += '<tr class="test-spazio" aria-hidden="true"><td colspan="6"></td></tr>';
           html += `<tr class="${i === 0 && !primo ? "nuova-specialita" : ""} ${best ? "is-pb" : ""}">`;
           html += `<td>${i === 0 ? escapeHtml(t) : ""}</td><td>${escapeHtml(p.data)}</td><td class="wrap">${escapeHtml(p.raduno)}${p.luogo ? " · " + escapeHtml(p.luogo) : ""}</td>`;
           html += `<td class="num-cell">${escapeHtml(p.prestazione)}</td><td>${escapeHtml(trend)}</td><td class="note-cell">${escapeHtml(dettagli(p))}</td></tr>`;

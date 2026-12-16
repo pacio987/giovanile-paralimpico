@@ -266,3 +266,7 @@ footer {
 .sb-box .sb-guida { stroke: var(--ink); stroke-opacity: 0.25; }
 .sb-box .sb-hit { cursor: pointer; }
 .sb-tip { position: absolute; z-index: 2; background: var(--ink); color: #fff; font-size: 0.82rem; line-height: 1.35; padding: 7px 9px; border-radius: 3px; white-space: nowrap; pointer-events: none; }
+
+/* Pagina test: un po' di spazio tra un test e l'altro nella stessa tabella */
+tr.test-spazio td { height: 14px; padding: 0; border: none; background: var(--paper) !important; }
+tr.test-spazio:hover td { background: var(--paper) !important; }
