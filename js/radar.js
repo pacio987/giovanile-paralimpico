@@ -1,5 +1,5 @@
-// Pagina Radar del settore giovanile: miglior risultato valido (dalla data indicata nelle
-// Impostazioni dell'archivio) confrontato con il minimo della nazionale giovanile della fascia.
+// Pagina Radar del settore giovanile: per la stagione scelta, miglior risultato valido di ogni atleta
+// confrontato con il minimo della nazionale giovanile della fascia d'età che aveva in quella stagione.
 const NOMI_SPECIALITA = { "salto in lungo": "lungo", "salto in alto": "alto", "getto del peso": "peso", "lancio del disco": "disco", "lancio del giavellotto": "giavellotto", "lancio della clava": "clava" };
 
 // "1:01,27" -> 61.27 ; "13,55" -> 13.55 ; "4,25" -> 4.25
@@ -30,12 +30,9 @@ const dataOrdinabile = t => { const m = String(t || "").match(/^(\d{2})\/(\d{2})
   const C = {}; dati.colonneRisultati.forEach((c, i) => { C[c] = i; });
   const cfg = dati.radar || {};
   const soglia = parseFloat(String(cfg.soglia || "90").replace(",", ".")) || 90;
-  const stagione = parseInt(cfg.stagione || "2027", 10);
-  const dal = dataOrdinabile(cfg.dal || "01/01/2026");
-  const testa = dati.minimi.intestazione;
-  document.getElementById("titolo").textContent = "Radar — minimi " + stagione;
-  document.getElementById("info").innerHTML = "Minimi della nazionale giovanile " + stagione + " (fasce: " + testa.slice(4, 7).map(escapeHtml).join(", ")
-    + "). Risultati validi all'aperto dal <strong>" + escapeHtml(cfg.dal || "01/01/2026") + "</strong>, soglia <strong>" + soglia + "% del minimo</strong>. Data, soglia e scheda dei minimi si cambiano nella scheda Impostazioni dell'archivio; i minimi nel Foglio dei minimi. Dati aggiornati al " + escapeHtml(dati.generato || "") + ".";
+  const annoMinimi = parseInt(cfg.stagione || "2027", 10);
+  const info = document.getElementById("info");
+  document.getElementById("titolo").textContent = "Radar — minimi " + annoMinimi;
 
   const colonnaFascia = { "Under 17": 4, "Under 20": 5, "Under 23": 6 };
   const minimi = dati.minimi.righe.map(r => {
@@ -47,32 +44,58 @@ const dataOrdinabile = t => { const m = String(t || "").match(/^(\d{2})\/(\d{2})
     return n ? minimi.find(m => m.sesso === sesso && m.spec === spec && m.classi.includes(n)) : null;
   }
 
-  const migliori = {};
-  dati.risultati.forEach(r => {
-    if (!r[C.valido] || /^indoor /.test(r[C.specialita])) return;
-    if (dataOrdinabile(r[C.data]) < dal) return;
-    const a = dati.atleti[r[C.idAtleta]]; if (!a) return;
-    const fascia = fasciaEta(a[1], stagione), col = colonnaFascia[fascia];
-    if (!col) return;
-    const sesso = a[2] || r[C.sesso];
-    let classe = r[C.classe]; if (!/\d/.test(classe)) classe = a[3];
-    const m = trovaMinimo(sesso, r[C.specialita], classe) || trovaMinimo(sesso, r[C.specialita], a[3]);
-    if (!m) return;
-    const min = valoreMinimo(m.valori[col]); if (!min) return;
-    const v = parseFloat(String(r[C.num]).replace(",", ".")); if (isNaN(v) || !v) return;
-    const pct = m.tempo ? min / v * 100 : v / min * 100;
-    const k = r[C.idAtleta] + "|" + m.spec + "|" + m.gara;
-    if (!migliori[k] || pct > migliori[k].pct) {
-      const man = dati.manifestazioni[r[C.idMan]] || [];
-      migliori[k] = { nome: nomeSito(a[0]), anno: a[1], fascia, sesso, classe, spec: m.spec, gara: m.spec + " " + m.gara,
-        risultato: r[C.risultato], vento: r[C.vento], minimo: testoMinimo(m.valori[col], m.tempo), pct, data: r[C.data],
-        luogo: man[3] || "", idGara: r[C.idMan], nomeGara: man[0] || "" };
-    }
-  });
-  const righe = Object.values(migliori).filter(x => x.pct >= soglia).sort((x, y) => y.pct - x.pct);
+  // risultati validi all'aperto, con la stagione (anno della gara)
+  const validi = dati.risultati.filter(r => r[C.valido] && !/^indoor /.test(r[C.specialita]) && /\d{4}$/.test(r[C.data]))
+    .map(r => ({ r, stagione: +String(r[C.data]).slice(-4) }));
+
+  // per una stagione: miglior risultato di ogni atleta per specialità, confrontato con il minimo
+  // della fascia d'età che l'atleta aveva in quella stagione
+  function calcola(stagione) {
+    const migliori = {};
+    validi.forEach(({ r, stagione: s }) => {
+      if (s !== stagione) return;
+      const a = dati.atleti[r[C.idAtleta]]; if (!a) return;
+      const fascia = fasciaEta(a[1], stagione), col = colonnaFascia[fascia];
+      if (!col) return;
+      const sesso = a[2] || r[C.sesso];
+      let classe = r[C.classe]; if (!/\d/.test(classe)) classe = a[3];
+      const m = trovaMinimo(sesso, r[C.specialita], classe) || trovaMinimo(sesso, r[C.specialita], a[3]);
+      if (!m) return;
+      const min = valoreMinimo(m.valori[col]); if (!min) return;
+      const v = parseFloat(String(r[C.num]).replace(",", ".")); if (isNaN(v) || !v) return;
+      const pct = m.tempo ? min / v * 100 : v / min * 100;
+      const k = r[C.idAtleta] + "|" + m.spec + "|" + m.gara;
+      if (!migliori[k] || pct > migliori[k].pct) {
+        const man = dati.manifestazioni[r[C.idMan]] || [];
+        migliori[k] = { nome: nomeSito(a[0]), anno: a[1], fascia, sesso, classe, spec: m.spec, gara: m.spec + " " + m.gara,
+          risultato: r[C.risultato], vento: r[C.vento], minimo: testoMinimo(m.valori[col], m.tempo), pct, data: r[C.data],
+          luogo: man[3] || "", idGara: r[C.idMan], nomeGara: man[0] || "" };
+      }
+    });
+    return Object.values(migliori).filter(x => x.pct >= soglia).sort((x, y) => y.pct - x.pct);
+  }
+
+  // stagioni con risultati da confrontare, dalla più recente; si parte dall'ultima con dati
+  const fStagione = document.getElementById("filter-stagione");
+  const stagioni = [...new Set(validi.map(x => x.stagione))].filter(s => s >= 2022).sort((a, b) => b - a)
+    .filter(s => calcola(s).length);
+  stagioni.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = "Stagione " + s; fStagione.appendChild(o); });
 
   const fSpec = document.getElementById("filter-spec");
-  [...new Set(righe.map(x => x.spec))].sort(confrontaSpecialita).forEach(s => { const o = document.createElement("option"); o.value = o.textContent = s; fSpec.appendChild(o); });
+  let righe = [];
+  function cambiaStagione() {
+    const st = +fStagione.value;
+    righe = calcola(st);
+    const nati = (da, a) => "nati " + (st - a) + "-" + (st - da);
+    info.innerHTML = "Minimi della nazionale giovanile " + annoMinimi + " approvati dal Consiglio federale, confrontati con i risultati validi all'aperto della <strong>stagione " + st
+      + "</strong>. La fascia è quella che l'atleta aveva in quella stagione: Under 17 (" + nati(14, 16) + "), Under 20 (" + nati(17, 19) + "), Under 23 (" + nati(20, 22) + "). "
+      + "Soglia <strong>" + soglia + "% del minimo</strong>. Soglia e scheda dei minimi si cambiano nella scheda Impostazioni dell'archivio; i minimi nel Foglio dei minimi. Dati aggiornati al " + escapeHtml(dati.generato || "") + ".";
+    const scelta = fSpec.value;
+    fSpec.innerHTML = '<option value="">Tutte le specialità</option>';
+    [...new Set(righe.map(x => x.spec))].sort(confrontaSpecialita).forEach(s => { const o = document.createElement("option"); o.value = o.textContent = s; fSpec.appendChild(o); });
+    fSpec.value = [...fSpec.options].some(o => o.value === scelta) ? scelta : "";
+    render();
+  }
 
   function render() {
     const q = document.getElementById("search").value.trim().toLowerCase();
@@ -94,5 +117,7 @@ const dataOrdinabile = t => { const m = String(t || "").match(/^(\d{2})\/(\d{2})
       + '</tbody></table></div>';
   }
   ["search", "filter-sex", "filter-fascia", "filter-spec", "filter-ok"].forEach(id => { const el = document.getElementById(id); el.addEventListener("input", render); el.addEventListener("change", render); });
-  render();
+  fStagione.addEventListener("change", cambiaStagione);
+  if (!stagioni.length) { renderState(box, "Nessun risultato da confrontare con i minimi."); return; }
+  cambiaStagione();
 })();
