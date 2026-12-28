@@ -12,3 +12,11 @@ paralimpici tramite l'app Apps Script del pannello di inserimento:
 
 Se l'app non risponde, le pagine usano le copie di riserva `dati-riserva.json` e `test-riserva.json`.
 L'indirizzo dell'app si cambia in una sola riga di `js/data.js` (`URL_DATI`).
+
+## App per i test ai raduni (`campo/`)
+
+Pagina per il telefono con cui i tecnici inseriscono i risultati dei test durante i raduni
+(`pacio987.github.io/giovanile-paralimpico/campo/`, non collegata dal menu del sito).
+Parla con uno script a parte, collegato al Foglio "Database test giovanili FISPES"; l'indirizzo è in
+`campo/config.js`. Si entra con una password, controllata dallo script: nel repository non ci sono
+né password né dati. A ogni modifica dei file di `campo/` va cambiato il numero di versione in `campo/sw.js`.
