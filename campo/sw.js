@@ -1,6 +1,6 @@
 // Tiene sul telefono i file dell'app, così si apre anche senza rete.
 // A ogni modifica dei file si cambia il numero di versione.
-const VERSIONE = "test-raduni-1";
+const VERSIONE = "test-raduni-2";
 const FILE = ["./", "index.html", "app.css", "config.js", "app.js", "manifest.webmanifest", "icona-192.png", "icona-180.png"];
 
 self.addEventListener("install", e => {
